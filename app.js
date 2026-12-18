@@ -10,7 +10,6 @@ try{
 }catch{}
 const t=(en,cn)=>zh?cn:en, tr=a=>a[+zh], days=()=>t(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['周日','周一','周二','周三','周四','周五','周六'])
 const cats={tech:['Tech & science','科技与数学'],career:['Careers & business','职业与商科'],social:['Social','社交'],art:['Arts & culture','艺术文化'],sports:['Sports','运动']}
-const ic={tech:'code',career:'chart',social:'people',art:'music',sports:'stars'}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn=(act,name,cls='',data='')=>`<button data-act="${act}" class="${cls}" ${data}>${name}</button>`
 const ext=(link,text)=>`<a class="secondary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${text}</a>`
@@ -20,25 +19,25 @@ const isPast=e=>S.past(e,S.nowInWaterloo())
 const when=e=>e.start?e.start+(e.end?' – '+e.end:' '+t('start','开始')):t('Time TBA','时间待定')
 function notify(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2800)}
 function store(){try{localStorage.setItem('club_lang',zh?'zh':'en');localStorage.setItem('club_picks',JSON.stringify(saved))}catch{notify(t('Session only. Storage unavailable.','当前浏览器不允许保存，仅在本次有效。'))}}
-function artwork(o){
- const css=o.icon==='movie'?'film':o.type==='art'?'artistic':o.type
- return `<div class="art ${css}">${icon(o.icon||ic[o.type],28)}</div>`
+// Only game and film listings use a small, inline category mark.
+function eventMark(e){
+ return e.icon==='movie'||e.icon==='game' ? icon(e.icon,16) : ''
 }
 function matches(e){
  if(orgId)return e.club===orgId||e.cohost===orgId
  return !q||orgmatch(org(e.club),q)||(e.cohost&&orgmatch(org(e.cohost),q))||norm(e.title.join(' ')+e.where).includes(norm(q))
 }
 function nav(){
- const tabs=[['events',t('Explore','找活动')],['clubs',t('Clubs & projects','社团与项目')],['compare',t('Best nights','推荐时段')],['plan',icon('save',17)+t('My plan','我的日程')+(saved.length?' ('+saved.length+')':'')]]
+ const tabs=[['events',t('Explore','找活动')],['clubs',t('Clubs & projects','社团与项目')],['compare',t('Best nights','推荐时段')],['plan',t('My plan','我的日程')+(saved.length?' ('+saved.length+')':'')]]
  $('nav').innerHTML=tabs.map(([k,l])=>`<button data-page="${k}" ${page===k?'class="on" aria-current="page"':''}>${l}</button>`).join('')
 }
 function render(){
  document.documentElement.lang=t('en','zh-CN')
  nav()
- $('.language').innerHTML=icon('globe')+t('中文','English')
- $('.eyebrow').innerHTML=icon('pin',16)+t('Waterloo, Ontario','加拿大 · 滑铁卢')
+ $('.language').innerHTML=t('中文','English')
+ $('.eyebrow').innerHTML=t('University of Waterloo','滑铁卢大学')
  $('h1').textContent=({events:t('Find your next event','探索滑铁卢社团活动'),clubs:t('Explore campus clubs','探索社团和项目'),compare:t('Pick two free nights','哪两个晚上最合适？'),plan:t('Your saved events','我的活动日程')})[page]
- $('#search').placeholder=t('Search clubs, events or interests','搜索社团、活动或兴趣')
+ $('#search').placeholder=t('Search clubs or events','搜索社团或活动')
  $('#search').setAttribute('aria-label',$('#search').placeholder)
  $('#search').value=q
  $('#glass').innerHTML=icon('search',21)
@@ -63,39 +62,61 @@ function dayRow(list,cmp=false){
 }
 function filters(){
  const n=f.days.length+['from','to','date','free','kind'].filter(k=>f[k]).length
- $('#filters').innerHTML=`<div class="between filters-head"><h3><button data-act="filter" aria-expanded="${expanded}" style="font-size:1.1rem">${icon('filter')} ${t('Filters','筛选')}${n?' ('+n+')':''}<span class="expand">${icon('down')}</span></button></h3>${btn('clear',t('Reset','重置'),'textbtn')}</div>
+ $('#filters').innerHTML=`<div class="between filters-head"><h3><button data-act="filter" aria-expanded="${expanded}" style="font-size:1.1rem">${t('Filters','筛选')}${n?' ('+n+')':''}<span class="expand">${icon('down')}</span></button></h3>${btn('clear',t('Reset','重置'),'textbtn')}</div>
  <div id="filterbody" class="${expanded?'show':''}"><div class="field"><p class="label">${t('Free days','有空的日子')}</p>${dayRow(f.days)}
  <div class="options"><label>${t('From','最早到场')}<select data-key="from">${times('from')}</select></label><label>${t('Until','最晚离场')}<select data-key="to">${times('to')}</select></label></div>
  <div class="options">${btn('evenings',t('After 5 pm','17 时起'),f.from==='17:00'?'active':'')}${btn('weekends',t('Weekends','周末'),f.days.length===2&&f.days.includes(0)&&f.days.includes(6)?'active':'')}</div>
  </div><div class="field"><label for="ondate">${t('Specific date','指定日期')}</label><input id="ondate" type="date" data-key="date" value="${f.date}"></div>
- <div class="field category"><b class="label">${t('Category','类别')}</b>${['',...Object.keys(cats)].map(k=>btn('type',icon(ic[k]||'layers',17)+(k?tr(cats[k]):t('All categories','全部类别')),f.kind===k?'active':'',`data-id="${k}"`)).join('')}</div>
+ <div class="field category"><b class="label">${t('Category','类别')}</b>${['',...Object.keys(cats)].map(k=>btn('type',k?tr(cats[k]):t('All categories','全部类别'),f.kind===k?'active':'',`data-id="${k}"`)).join('')}</div>
  <div class="field"><label><span class="flex"><input type="checkbox" data-key="free" ${f.free?'checked':''}>${t('Free or free trial','免费或可试听')}</span></label></div></div>`
 }
 function dateBlock(e){
  const dt=new Date(e.day+'T12:00Z')
- return `<div class="date"><small>${t(dt.toLocaleString('en',{month:'short',timeZone:'UTC'}),(dt.getUTCMonth()+1)+'月')}</small><b>${dt.getUTCDate()}</b><small>${days()[dt.getUTCDay()]}</small></div>`
+ const month=dt.toLocaleString('en',{month:'short',timeZone:'UTC'})
+ const date=t(month+' '+dt.getUTCDate(),(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日')
+ const weekday=days()[dt.getUTCDay()]
+ return `<time class="date" datetime="${e.day}" title="${e.day}">${zh?date+' '+weekday:weekday+', '+date}</time>`
 }
 function conflict(e){return saved.some(id=>S.conflict(e,byId(id)))}
 function badge(e){
- if(isPast(e))return `<span class="badge">${t('Past','已结束')} · ${e.day.slice(0,4)}</span>`
+ if(isPast(e))return `<span class="badge">${e.day.slice(0,4)} · ${t('Past','已结束')}</span>`
  if(e.fee==='check'||!e.fee)return ''
  return `<span class="badge ${e.fee!=='paid'?'good':''}">${tr({free:['Free','免费'],trial:['Free trial','免费试听'],paid:['Paid','收费']}[e.fee])}</span>`
 }
+// A shared grid keeps all venue and time cells aligned across events.
+function eventList(groups){
+ const titles=[t('Club & event','社团与活动'),t('Date','日期'),t('Time (ET)','时间（东部）'),t('Location','地点')]
+ return `<div class="listings">
+  <div class="columns" aria-hidden="true">${titles.map(h=>`<span>${h}</span>`).join('')}<span>${t('When & where','时间与地点')}</span></div>
+  ${groups.map(card).join('')}
+ </div>`
+}
 function card(set){
- let e=set[0],marked=set.some(v=>saved.includes(v.id)),multi=set.length>1,label=multi?t('Choose a session','选择场次'):marked?t('Remove from plan','取消收藏'):t('Save to plan','加入日程')
- let id=`data-id="${e.id}"`
- let title=tr(e.title)+(page==='plan'&&e.slot?' · '+tr(e.slot):'')
- let time=multi?set.length+t(' sessions from ',' 场，首场 ')+e.start:when(e)
- return `<article class="card">${dateBlock(e)}${artwork(e)}
- <div class="info"><div class="orgheader">${tr(org(e.club).name)} ${badge(e)}${set.some(conflict)&&!isPast(e)?`<span class="badge bad">${t('Time conflict','时间冲突')}</span>`:''}</div>
- <h3>${btn('details',title,'',id)}</h3><div class="meta"><span>${icon('clock',16)}${time}</span><span>${icon('pin',16)}${e.where==='Room TBD'?t('Room TBA','教室待定'):e.where}</span></div></div>
- ${isPast(e)&&!marked?'':btn(multi?'details':'save',icon('save',22,marked),'bookmark',id+` aria-pressed="${marked}" title="${label}" aria-label="${label} · ${title}"`)}
+ const e=set[0],marked=set.some(v=>saved.includes(v.id)),multi=set.length>1
+ const label=multi?t('Choose a session','选择场次'):marked?t('Remove from plan','取消收藏'):t('Save to plan','加入日程')
+ const title=tr(e.title)+(page==='plan'&&e.slot?' · '+tr(e.slot):'')
+ const name=tr(org(e.club).name)
+ const time=multi?t('From ','首场 ')+e.start:when(e)
+ const where=e.where==='Room TBD'?t('Room TBA','教室待定'):e.where
+ const session=multi?`<small>${set.length}${t(' sessions',' 场可选')}</small>`:''
+ const overlap=set.some(conflict)&&!isPast(e)?`<span class="badge bad">${t('Time conflict','时间冲突')}</span>`:''
+ const visible=isPast(e)&&!marked?'':btn(multi?'details':'save',icon('save',19,marked),'bookmark',
+   `data-id="${e.id}" aria-pressed="${marked}" title="${label}" aria-label="${label} · ${esc(title)}"`)
+ return `<article class="card">
+  <div class="info">
+   <h3><button data-act="details" data-id="${e.id}" aria-label="${esc(name)} · ${esc(title)}">${esc(name)}</button></h3>
+   <div class="subject">${eventMark(e)}<span>${esc(title)}</span>${badge(e)}${overlap}</div>
+  </div>
+  ${dateBlock(e)}
+  <div class="time">${time}${session}</div>
+  <div class="location">${esc(where)}</div>
+  ${visible}
  </article>`
 }
 function tile(o,compact=false){
  const relevant=events.filter(e=>(e.club===o.id||e.cohost===o.id)&&!isPast(e))
  const a=archive.filter(e=>e.club===o.id||e.cohost===o.id)
- return `<article class="${compact?'panel':'unit'}"><div class="flex">${artwork(o)}<div><h3>${tr(o.name)}</h3><div class="sub">${zh?o.name[0]:tr(cats[o.type])}${o.key?' · '+o.key:''}</div></div></div><p>${tr(o.summary)}</p><div class="buttons">${o.project?ext(o.project,t('Project info','项目入口')):''}${o.url===o.project?'':ext(o.url,t('Official page','官方页面'))}${!compact&&(relevant.length||a.length)?btn(relevant.length?'org':'oldorg',relevant.length?t('See events','查看活动'):t('Past events','查看往期'),'primary',`data-id="${o.id}"`):''}</div></article>`
+ return `<article class="${compact?'panel':'unit'}"><div class="flex"><div><h3>${tr(o.name)}</h3><div class="sub">${zh?o.name[0]:tr(cats[o.type])}${o.key?' · '+o.key:''}</div></div></div><p>${tr(o.summary)}</p><div class="buttons">${o.project?ext(o.project,t('Project info','项目入口')):''}${o.url===o.project?'':ext(o.url,t('Official page','官方页面'))}${!compact&&(relevant.length||a.length)?btn(relevant.length?'org':'oldorg',relevant.length?t('See events','查看活动'):t('Past events','查看往期'),'primary',`data-id="${o.id}"`):''}</div></article>`
 }
 function results(){
  let v='',now=S.nowInWaterloo()
@@ -115,7 +136,7 @@ function results(){
   let old=past.filter(matches).length
   v+=`<div class="empty"><h3>${t('No matching '+(pastView?'past':'upcoming')+' events',pastView?'没有符合条件的往期活动':'暂无符合条件的已公布活动')}</h3><p>${t('Try another day or check the organiser’s latest notice.','可以更换时间，或去主办方页面确认最新安排。')}</p>${!pastView&&old?btn('seehistory',t('See past listings','看往期安排')+' ('+old+')','secondary'):''}${btn('reset',t('Clear all filters','清除全部筛选'),'primary')}</div>`
  }else{
-  v+=groups.slice(0,limit).map(card).join('')
+  v+=eventList(groups.slice(0,limit))
   if(groups.length>limit)v+=btn('more',t('Show more events','显示更多活动'),'secondary more')
  }
  }else if(page==='clubs'){
@@ -126,7 +147,7 @@ function results(){
  const sel=saved.map(byId).filter(matches).sort((a,b)=>(a.day+a.start).localeCompare(b.day+b.start))
  v=`<div class="between"><h2>${t('My plan','我的日程')}<span class="count">${sel.length}</span></h2>${sel.some(e=>e.start)?btn('ics',icon('calendar')+t('Export calendar','导出日历'),'primary'):''}</div>`
  if(!sel.length)v+=empty(t('Nothing saved here yet','这里还没有活动'),t('Bookmark a session to keep it here on this device.','点击收藏图标，把想参加的场次保存在这台设备上。'))
- else v+=`<p class="small" style="margin-bottom:14px">${t('Saved on this device. Register with the host separately. Only timed events export. Conflicts require known end times.','收藏保存在本机，请另行向主办方报名。仅导出有时间的活动。冲突检测需要已知结束时间。')}</p>`+sel.map(e=>card([e])).join('')
+ else v+=`<p class="small" style="margin-bottom:14px">${t('Saved on this device. Register with the host separately. Only timed events export. Conflicts require known end times.','收藏保存在本机，请另行向主办方报名。仅导出有时间的活动。冲突检测需要已知结束时间。')}</p>`+eventList(sel.map(e=>[e]))
  }
  $('#results').innerHTML=v
 }
@@ -149,7 +170,7 @@ function details(e){
  const modal=$('dialog')
  const x=btn('close',icon('close',24),'bookmark',`aria-label="${t('Close','关闭')}"`)
  const loc=e.where==='Room TBD'?t('Room TBA','教室待定'):e.where
- modal.innerHTML=`<div class="between">${artwork(e)}${x}</div><p class="small">${tr(org(e.club).name)} ${badge(e)}</p>
+ modal.innerHTML=`<div class="between"><strong>${tr(org(e.club).name)}</strong>${x}</div>${badge(e)}
  <h2 id="modalname">${tr(e.title)}</h2><div class="meta"><span>${icon('calendar')}${e.day} · ${days()[S.dayNo(e.day)]}</span><span>${icon('pin')}${loc}</span></div>
  <p>${e.desc?tr(e.desc):t('Archived listing. Confirm current dates on the club website.','这是过往活动记录，最新时间以社团网站为准。')}</p>
  ${group.map(a=>`<div class="slot"><span>${a.slot?tr(a.slot)+' · ':''}${when(a)} ${a.where!==e.where?a.where:''}${!isPast(a)&&conflict(a)?`<br><span class="badge bad">${t('Overlaps your plan','与已收藏的活动冲突')}</span>`:''}</span>${isPast(a)&&!saved.includes(a.id)?'':btn('save',icon('save',17,saved.includes(a.id))+(saved.includes(a.id)?t('Saved','已收藏'):t('Save','收藏')),'textbtn','data-id="'+a.id+'"')}</div>`).join('')}
@@ -164,7 +185,7 @@ function file(text,name,type){
 function suggestions(){
  const options=orgs.filter(o=>orgmatch(o,q)).slice(0,5)
  $('#suggest').hidden=!q||!options.length
- $('#suggest').innerHTML=options.map(o=>btn('suggest',icon(o.icon,17)+tr(o.name),'','data-id="'+o.id+'"')).join('')
+ $('#suggest').innerHTML=options.map(o=>btn('suggest',tr(o.name),'','data-id="'+o.id+'"')).join('')
 }
 function resetSearch(){q='';orgId='';limit=12;pastView=false;f=filter()}
 function choose(id,old=false){
