@@ -1,0 +1,135 @@
+<svg width="720" height="300" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Two Canada geese crossing a snowy campus in winter sunshine</title>
+  <defs>
+    <linearGradient id="fade"><stop stop-color="#e5efff"/><stop offset=".34" stop-color="#e5efff"/><stop offset="1" stop-color="#e5efff" stop-opacity="0"/></linearGradient>
+    <g id="pine" stroke="#183866" stroke-width="1.7" stroke-linejoin="round">
+      <path fill="#183866" d="M-2 92h4v19h-4z"/>
+      <path fill="#21549b" d="M0 0l-13 32 6-2-13 26 9-3-16 27 8-2-13 20 32-6 31 6-14-21 8 3-14-26 8 2L7 30l6 3z"/>
+      <path fill="#4e84d0" stroke="none" d="M0 7l-10 22 6-2-12 24 10-5-15 29 9-5-14 24 26-13z"/>
+      <path fill="#fff" d="M0 0l-13 32 10-5 6 4 1-4 9 6zm-12 41-8 15 12-5 4 2 3-8-8 3zm-7 26-8 13 9-3 6 1 8-13-11 5z"/>
+    </g>
+    <path id="bird" stroke="#182e54" stroke-width="2.7" fill="none" d="M-18-4Q-7-5 0 3Q6-7 17-9M0 3l5 1"/>
+    <path id="twinkle" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#fff"/>
+    <g id="towerrow">
+      <path fill="#4382d5" stroke="#183866" stroke-width="1.3" d="M0 0l50 6v7L0 8z"/>
+      <path fill="#153771" d="M-24 8 0 0v8l-24 7z"/>
+      <path stroke="#183866" stroke-width="1.2" d="M9 2v7m10-6v7m11-6v7m11-6v7M-8 3v6m-9-4v7"/>
+      <path stroke="#ffca53" stroke-width="3.2" d="M22 8l5 .6"/>
+    </g>
+    <g id="goose" stroke="#122744" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Two legs caught in mid stride -->
+      <path fill="#142941" d="M75 128l-9 20-15 8-12-2-5 4-11 2 3 5 28 1 18-13 11-20zm48 1 12 18 24 9-11 6 15 2 13-5-9-4-24-13-11-17z"/>
+      <path stroke="#6782aa" stroke-width="1.8" d="M52 161H34m112-14 13 5"/>
+      <!-- Tail, down and belly -->
+      <path fill="#162c45" d="M164 102q29 3 58-10-4 8-14 14l9-1q-13 18-46 18z"/>
+      <path fill="#fff8e5" d="M61 54q8 33 37 34c38 4 77 26 110 18-22 26-66 41-120 37Q30 140 35 99l5-41z"/>
+      <path fill="#d1e2f9" stroke="none" d="M39 113q18 30 99 16 34-5 61-16-35 29-99 29-49 0-61-29z"/>
+      <path fill="#fffcf2" stroke="none" d="M91 129q42-2 67-12l-18 13z"/>
+      <!-- Neck and face -->
+      <path fill="#142941" d="M41 66q4-11-3-19-12-11-6-28Q38 3 56 3q25 0 25 25c0 17-16 24-12 43q1 12 16 18c-14 18-41 18-49 4z"/>
+      <path fill="#244369" stroke="none" d="M63 9q14 3 14 18 0 10-7 17 7-24-7-35zM61 77q5 7 16 10-2 6-13 8z"/>
+      <path fill="#fffdf4" stroke="none" d="M33 37q8 2 15-3c6-5 11-10 19-5 8 7-4 20-17 21-9 1-15-6-17-13z"/>
+      <path fill="#152a45" d="M33 28q-5 4-14 4Q9 31 3 38q13 6 33 1z"/>
+      <path d="M10 37q10 1 19-2" stroke="#6183ad" stroke-width="1.8"/>
+      <path stroke="#101e38" d="M26 32l1 1" stroke-width="2"/>
+      <circle fill="#fff" cx="46" cy="23" r="5.5" stroke="none"/>
+      <circle fill="#101f34" cx="44.5" cy="23.5" r="3.5" stroke="none"/>
+      <circle fill="#fff" cx="45" cy="22" r="1.15" stroke="none"/>
+      <path d="M44 12q5-2 9 0" stroke="#6a90c0" stroke-width="1.8"/>
+      <!-- Wing layers -->
+      <path fill="#395d91" d="M85 93c23-32 66-6 87 4 8 4 19 3 28 4-4 9-16 12-38 11q7 5 20 6c-17 8-35 6-48 2q-2 6 4 8c-46 0-67-16-53-35z"/>
+      <path fill="#7798be" d="M81 102c1-22 31-33 68-13 8 4 15 10 26 11-7 7-21 8-33 4l12 8q-14 7-33-1l7 10q-49 0-47-19z"/>
+      <path d="M99 102q8 5 18 4m-14-15q16 11 31 10m-14-13q13 8 24 9m-52 12 6 3" fill="none" stroke="#395d91" stroke-width="3"/>
+      <path d="M88 96q8-16 36-12" fill="none" stroke="#cedef2" stroke-width="3"/>
+      <path d="M51 110q4 3 7 3m-3 6 4 1m11-5 3 1" fill="none" stroke="#baab92" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="720" height="300" fill="#e5efff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="397" cy="125" r="98" fill="#ffca49"/>
+    <path fill="#ffb739" d="M299 125a98 98 0 0 0 196 0z"/>
+    <g fill="#fff" opacity=".88">
+      <path d="M180 89h154q8 0 7-4t-7-4h-34q-2-16-19-16-4-23-27-23-15 0-20 15-14-8-24 6-6 8-3 17h-27q-5 0-5 4t5 5z"/>
+      <path d="M382 69h223q6 0 5-5t-5-4h-28q-4-16-23-10-3-18-22-18-11 0-19 10-15-14-29-2-11 9-9 18h-47q-6 0-6 5h-40q-5 3 0 6z"/>
+      <path d="M70 151h106q-4-9-16-8 4-22-24-18-11-19-30-8-11 6-8 22H82q-10 0-12 12z"/>
+    </g>
+    <path d="M158 97h83m43-26h30m27 1h13m-40 24h66m65-19h50m41-19h93m-15-8h22" stroke="#fff" stroke-width="3.5"/>
+    <use xlink:href="#bird" transform="translate(153 62) rotate(-9) scale(.82)"/>
+    <use xlink:href="#bird" transform="translate(205 37) rotate(-6)"/>
+    <use xlink:href="#bird" transform="translate(259 25) scale(.6)"/>
+    <use xlink:href="#bird" transform="translate(589 31) scale(.7)"/>
+    <use xlink:href="#bird" transform="translate(618 18) scale(.44)"/>
+    <!-- Skyline and evergreens -->
+    <path fill="#b0cdf3" d="M101 223l9-33 11 15 19-54 14 27 8-14 16 24v-38h42v32l30-8 14 11 31-35 20 26 20-12 34 7 29-45 26 34 10-14 24 6v-34h42l10-18 28 24 7-19 24 28 15-32h45v58l62-27 39 35v57z"/>
+    <g stroke="#183866" stroke-width="2.2">
+      <!-- Library -->
+      <path fill="#ffcf81" d="M190 204V110l34-10 62 8v99z"/>
+      <path fill="#da8a57" d="M190 205v-95l34-10v105z"/>
+      <path fill="#f7faff" d="M198 103V89l23-7 58 8v14z"/>
+      <path fill="#3864af" d="M199 90l23-8v18l-23 5z"/>
+      <path fill="#4976bd" d="M227 89l44 6v5l-44-6z"/>
+      <path fill="#fff" d="M183 106l38-12 70 9v8l-68-9-40 12z"/>
+      <path d="M211 84V66m9 16V55" fill="none" stroke-width="1.7"/>
+      <use xlink:href="#towerrow" x="226" y="108"/>
+      <use xlink:href="#towerrow" x="226" y="124"/>
+      <use xlink:href="#towerrow" x="226" y="140"/>
+      <use xlink:href="#towerrow" x="226" y="156"/>
+      <use xlink:href="#towerrow" x="226" y="172"/>
+      <path fill="#f7faff" d="M133 213v-28l50-18 121 15v26z"/>
+      <path fill="#628dd5" d="M136 211v-20l45-16 123 12v25z"/>
+      <path d="M154 184v20m10-24v23m19-27v25m16-23v22m16-21v22m16-19v22m16-22v21m16-18v18" fill="none"/>
+    </g>
+    <g stroke="#183866" stroke-width="2.4">
+      <!-- Pedestrian bridge -->
+      <path fill="#e5efff" d="M451 223v-64h16v64zm81-10v-56h14v58z"/>
+      <path fill="#467edf" d="M390 140l187-15v35l-187 13z"/>
+      <path fill="#fff" d="M389 144l192-16v-6l-192 15zm0 28 192-13v6l-192 13z"/>
+      <path d="M403 143l16 27 12-28 15 26 13-29 14 26 14-28 15 27 13-29 14 27 14-29 16 26" stroke="#d7eaff" stroke-width="3" fill="none"/>
+      <path d="M410 153l166-13" fill="none" stroke-width="1.5"/>
+      <!-- Glass engineering faculty -->
+      <path fill="#3a70bf" d="M547 207V89l90-30 56 25v127z"/>
+      <path fill="#a7d7ff" d="M547 89l90-30v136l-90 6z"/>
+      <path fill="#347be5" stroke="none" d="M621 67l-72 103v-51l25-37zm13 21-65 99 38-9 27-44z"/>
+      <path fill="#fff" d="M542 88l95-32 62 26v7l-62-25-95 31z"/>
+      <path d="M547 113l90-25 55 19m-145 27 90-22 55 15m-145 26 90-16 55 13m-145 24 90-12 55 10m-129-83v94m17-101v93m19-99v109m18-118v112m37-107v110m17-104v101m11-97v95" fill="none" stroke-width="1.9"/>
+      <path fill="#ffbe4a" d="M638 90l15 5v19l-15-4zm17 29 15 5v18l-15-3zm-73 10 16-4v17l-16 3z"/>
+      <path fill="#3b67b2" d="M485 220v-57l92-14 46 11v60z"/>
+      <path fill="#cce4ff" d="M486 163l91-14v64h-91z"/>
+      <path fill="#f9fcff" d="M480 163l96-16 51 11v9l-51-12-96 17z"/>
+      <path d="M485 190l92-10 46 6m-118-17v40m18-43v44m17-48v47m18-49v40m34-41v41m16-38v39" fill="none"/>
+    </g>
+    <use xlink:href="#pine" transform="translate(159 159) scale(.52)"/>
+    <use xlink:href="#pine" transform="translate(127 174) scale(.40)"/>
+    <use xlink:href="#pine" transform="translate(272 131) scale(.78)"/>
+    <use xlink:href="#pine" transform="translate(300 156) scale(.55)"/>
+    <use xlink:href="#pine" transform="translate(456 146) scale(.58)"/>
+    <use xlink:href="#pine" transform="translate(622 108) scale(1.12)"/>
+    <use xlink:href="#pine" transform="translate(664 138) scale(.82)"/>
+    <use xlink:href="#pine" transform="translate(705 50) scale(1.65)"/>
+    <!-- Snow -->
+    <path d="M50 239q81-35 145-37c70-3 81 18 174 9s130-26 202-13 88-8 140-5v107H59z" fill="#fafeff"/>
+    <path d="M115 217q36-13 89-15c70-3 81 18 174 9s130-26 202-13 88-8 140-5" stroke="#183866" stroke-width="2.1" fill="none"/>
+    <path d="M94 250q176-56 266-22 121 25 360-21v47c-187-5-144 44-332 8S224 231 94 250" fill="#d4e6ff"/>
+    <path d="M142 246q110-27 167-12m261 14 68-10m-23-11q77-13 105-10" stroke="#6c9fe0" stroke-width="2.4" fill="none"/>
+    <path fill="#9fc7f9" d="M128 289c66-16 101-14 163-13-117 4-89 13-163 13m153-12c0-12 157-18 210-16 171 4 49 13-8 13s-192 8-202 3m228-26c26-7 126-5 146 0-11 6-162 6-146 0m-14 40q100-14 170-10z"/>
+    <path fill="#7aa9e2" d="M239 265l34-2q-12 6-34 2m232 18 24-1q-7 6-24 1m102-12 32-5q-5 5-32 5"/>
+    <use xlink:href="#goose" transform="translate(517 150) scale(.61)"/>
+    <use xlink:href="#goose" transform="translate(301 96) scale(1.04)"/>
+    <!-- Varsity scarf -->
+    <g fill="#ffcf40" stroke="#122744" stroke-width="3.1">
+      <path d="M367 155c25-2 30-28 58-18 10 4 18 3 24-2l-5 20c-14 6-27-9-40-2-12 6-19 17-36 13z"/>
+      <path d="M366 162c25-9 44-1 60 9l-17 6c-14-13-30-3-45-3z"/>
+      <path d="M340 148q16 8 36 1l5 16q-20 10-45 0z"/>
+      <path d="M339 156q16 9 40 1m42-20-3 14m9-12-3 13m14-12-4 14" stroke-width="4.4"/>
+    </g>
+    <g fill="#19559c" stroke="#193b70" stroke-width="2.1">
+      <path d="M660 286q-22-22-21-37 16 2 26 23-9-37 7-49 9 16 1 46 16-24 33-24-1 20-32 40z"/>
+      <path d="M169 275q-10-15-23-14 5 13 19 16-15 0-20 5l29-3q15-14 9-25-8 3-14 21z"/>
+    </g>
+    <path d="M599 300q54-30 121-26v26" fill="#deeeff"/>
+    <path d="M616 293q52-22 104-19" fill="none" stroke="#183866" stroke-width="2.4"/>
+    <use xlink:href="#twinkle" x="112" y="97"/><use xlink:href="#twinkle" x="303" y="51"/><use xlink:href="#twinkle" x="505" y="100"/><use xlink:href="#twinkle" x="693" y="26"/>
+    <path stroke="#fff" stroke-width="5" d="M169 132h.1m152-23h.1M422 21h.1m45 98h.1m-358 54h.1M661 59h.1m-151 81h.1"/>
+  </g>
+  <path fill="url(#fade)" d="M0 0h181v300H0z"/>
+</svg>
